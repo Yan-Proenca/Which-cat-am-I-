@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Que Gato Sou Eu?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="container">
+    <div class="card">
+        <h1>🐱 Que Gato Sou Eu?</h1>
+
+        <form action="/cat" method="post">
+            <input type="text" name="nome" placeholder="Informe seu nome 😼" required>
+            <button type="submit">Descobrir</button>
+        </form>
+
+        {% if url_imagem %}
+            <div class="resultado">
+                <img src="{{ url_imagem }}" class="img_cat" alt="Gato">
+
+                <p><strong>{{ nome }}</strong>, este é o seu gato 😼</p>
+
+                <!-- DOWNLOAD DIRETO -->
+                <a href="{{ url_imagem }}" download class="btn-download">
+                    ⬇ Baixar imagem
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+</body>
+</html>
